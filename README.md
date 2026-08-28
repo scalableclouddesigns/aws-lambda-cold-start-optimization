@@ -681,11 +681,3 @@ to:
 That is ultimately the more important question for a Solutions Architect.
 
 ---
-
-## ⭐ Connect
-
-If you are learning AWS architecture, serverless design, performance engineering, or cost optimization, feel free to follow the repository and connect with me on LinkedIn.
-
----
-
-#AWS #AWSLambda #Serverless #CloudArchitecture #SolutionsArchitect #Python #CloudComputing #PerformanceEngineering
