@@ -1,4 +1,4 @@
-# ⚡ AWS Lambda Cold Start Optimization
+# AWS Lambda Cold Start Optimization
 
 ## From ~5–6 Seconds to ~500ms–1s Through Better Serverless Design
 
@@ -10,9 +10,9 @@ This project explores one of the most important Lambda performance topics:
 
 Using three implementations of the same Lambda workload, I compared:
 
-1. 🐌 Poorly optimized Lambda code
-2. 💰 Provisioned Concurrency applied to poorly optimized code
-3. ⚡ Properly optimized Lambda code
+1. Poorly optimized Lambda code
+2. Provisioned Concurrency applied to poorly optimized code
+3. Properly optimized Lambda code
 
 The objective was not simply to make the function faster.
 
@@ -22,7 +22,7 @@ The goal was to understand the architectural trade-off between:
 
 ---
 
-# 🎯 Project Objective
+# Project Objective
 
 A Lambda cold start happens when AWS needs to create a new execution environment for a function.
 
@@ -56,7 +56,7 @@ This project demonstrates how a Lambda with approximately **5–6 seconds of col
 
 ---
 
-# 🧪 Lambda Functions
+# Lambda Functions
 
 The project contains three Lambda implementations.
 
@@ -68,7 +68,7 @@ The project contains three Lambda implementations.
 
 ---
 
-# 🐌 Scenario 1 — High Cold Start
+# Scenario 1 — High Cold Start
 
 File:
 
@@ -160,7 +160,7 @@ Even when Lambda reuses the execution environment, this setup is repeated.
 
 ---
 
-# 💰 Scenario 2 — Provisioned Concurrency
+# Scenario 2 — Provisioned Concurrency
 
 File:
 
@@ -206,7 +206,7 @@ From the user's perspective, the initialization penalty can effectively disappea
 
 ---
 
-# ⚠️ Provisioned Concurrency Does Not Fix Bad Code
+# Provisioned Concurrency Does Not Fix Bad Code
 
 This is one of the most important lessons from this project.
 
@@ -232,7 +232,7 @@ Therefore:
 
 ---
 
-# ⚡ Scenario 3 — Optimized Lambda
+# Scenario 3 — Optimized Lambda
 
 File:
 
@@ -319,7 +319,7 @@ This introduces a small initialization cost once, but avoids repeating client se
 
 ---
 
-# 📊 Architecture Comparison
+# Architecture Comparison
 
 ## Poor Implementation
 
@@ -379,7 +379,7 @@ AWS
 
 ---
 
-# 📈 Performance Comparison
+# Performance Comparison
 
 ```text
 High Cold Start
@@ -398,7 +398,7 @@ The optimized implementation achieved roughly a **5–10x improvement** compared
 
 ---
 
-# 🧠 Key Architecture Lesson
+# Key Architecture Lesson
 
 A common reaction to Lambda cold starts is:
 
@@ -432,7 +432,7 @@ Provisioned Concurrency
 
 ---
 
-# 🏗️ Recommended Optimization Strategy
+# Recommended Optimization Strategy
 
 My takeaway from the exercise is:
 
@@ -463,7 +463,7 @@ My takeaway from the exercise is:
 
 ---
 
-# 💰 Performance vs Cost
+# Performance vs Cost
 
 Provisioned Concurrency provides predictable low latency, but pre-initialized capacity has a cost even when traffic is low.
 
@@ -493,7 +493,7 @@ Provisioned Concurrency may still be justified.
 
 ---
 
-# 📊 Observability
+# Observability
 
 CloudWatch Lambda logs provide important performance information.
 
@@ -527,7 +527,7 @@ The business logic may be fast while poor initialization design creates the perf
 
 ---
 
-# 🧠 Additional Optimization Techniques
+# Additional Optimization Techniques
 
 Beyond this experiment, Lambda performance can also be improved using:
 
@@ -644,7 +644,7 @@ aws-lambda-cold-start-optimization-final/
 
 ---
 
-# 📌 Key Takeaways
+# Key Takeaways
 
 ```text
 Lambda performance is not just about handler execution time.
@@ -665,19 +665,5 @@ The most important lessons from this project:
 - Balance performance against cost
 - Right-size Lambda memory based on measurements
 - Design for real traffic patterns rather than theoretical latency
-
----
-
-# 🚀 Final Takeaway
-
-The experiment changed the question from:
-
-> **"How do I eliminate Lambda cold starts?"**
-
-to:
-
-> **"How much cold-start latency does this workload actually tolerate, and what is the most cost-efficient architecture that meets that requirement?"**
-
-That is ultimately the more important question for a Solutions Architect.
 
 ---
